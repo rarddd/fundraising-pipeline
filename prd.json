@@ -1,0 +1,129 @@
+{
+  "project": "Fundraising Pipeline Tracker",
+  "branchName": "ralph/fundraising-pipeline",
+  "description": "CRM for tracking investor pipeline with pre-call research, post-call reviews, and calendar integration",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Create project structure and data schemas",
+      "description": "As a developer, I want proper structure so that investor data is organized",
+      "acceptanceCriteria": [
+        "Create data/investors/, data/interactions/, data/research/",
+        "Create src/core/, src/calendar/, src/research/, src/notifications/",
+        "Create package.json with TypeScript setup",
+        "Define Investor, Interaction, Research interfaces in src/core/types.ts",
+        "Investor has: id, name, email, fund, stage, heat_level, interactions[], research, follow_up",
+        "Stages: lead, intro, meeting, dd, term_sheet, close, lost",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Implement investor CRUD operations",
+      "description": "As Ali, I want to add/update/view investors so that I can manage my pipeline",
+      "acceptanceCriteria": [
+        "Create src/core/investors.ts with addInvestor, getInvestor, updateInvestor, listInvestors",
+        "Store each investor as data/investors/{id}.json",
+        "Support filtering by stage and heat_level",
+        "Auto-generate IDs",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Build interaction logging",
+      "description": "As Ali, I want to log interactions so that I have full history",
+      "acceptanceCriteria": [
+        "Create src/core/interactions.ts with logInteraction, getInteractions",
+        "Interaction: date, type (email|meeting|message|call), summary, next_steps, sentiment",
+        "Auto-update investor's last_contact date",
+        "Calculate days_since_contact for staleness alerts",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Create pre-call research generator",
+      "description": "As Ali, I want auto-generated research briefs so that I'm prepared for calls",
+      "acceptanceCriteria": [
+        "Create src/research/brief.ts with generateBrief(investorId)",
+        "Use web_search to find: recent investments, podcasts, Twitter activity",
+        "Generate brief template with: quick facts, hot buttons, questions they'll ask",
+        "Store brief in data/research/{investor_id}_brief.md",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Build follow-up scheduling",
+      "description": "As Ali, I want automated follow-up reminders so that no investor goes cold",
+      "acceptanceCriteria": [
+        "Create src/notifications/followup.ts with scheduleFollowUp, getOverdueFollowUps",
+        "Default follow-up: 3 days after last contact",
+        "Alert if >5 days since last contact",
+        "Generate suggested follow-up message based on last interaction",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Implement stale investor alerts",
+      "description": "As Ali, I want ghost detection so that I know when deals are dying",
+      "acceptanceCriteria": [
+        "Create src/notifications/stale.ts with detectStaleDeals()",
+        "Alert if response time increasing (compare to baseline)",
+        "Alert if in same stage >7 days (except close)",
+        "Categorize: warming, cooling, likely_lost",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Build pipeline dashboard data",
+      "description": "As Ali, I want pipeline metrics so that I can see deal flow",
+      "acceptanceCriteria": [
+        "Create src/core/metrics.ts with getPipelineMetrics()",
+        "Count by stage, average time per stage, conversion rates",
+        "Expected close amounts by stage",
+        "Follow-up compliance rate",
+        "Typecheck passes"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Create Telegram command interface",
+      "description": "As Ali, I want Telegram commands so that I can manage pipeline on the go",
+      "acceptanceCriteria": [
+        "Create src/telegram/commands.ts with handleCommand()",
+        "Commands: /pipeline (show summary), /investor {name} (show details), /followup (list due)",
+        "Support quick add: /add {name} {fund} {stage}",
+        "Support quick log: /log {name} {type} {notes}",
+        "Typecheck passes"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
